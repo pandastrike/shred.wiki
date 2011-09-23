@@ -40,7 +40,16 @@ Basically, you provide a `line` property and an optional `handler` property. I o
 
 The thing is that you don't really get much to work with. You get standard input, output, and error, and you can send signals to the child process. So what we do with the handler is just hook into standard out. In this case, we're using it as evidence that the child process, [rephraser](http://github.com/borderstylo/rephraser) is up and running. At which point, we know it's safe to run our tests. So then we run the command associated with the specs. Of course, we have to check to see if it's been run already, since this callback gets triggered every single time something is written to standard out.
 
-We also set up the exit handler - and this is key. This allows us to basically say "when the client specs have run, kill the server".
+We also set up the exit handler - and this is key. This allows us to basically say "when the client specs have run, kill the server". That's what this bit is about:
+
+    # we're assuming here that output to stdout
+    # means a successful start and so we set up
+    # our exit handler to shut down rephraser
+    unless commands.specs.child
+      commands.specs.child = run commands.specs
+      commands.specs.child.on "exit", ->
+        commands.server.child.kill()
+
 
 So then we just need to run the server:
 
@@ -49,3 +58,32 @@ So then we just need to run the server:
 Again, it's important we're storing the child processes so that we can get at them in our callbacks. This is what allows to avoid repeatedly starting the tests every time the server logs some output and to kill the server once the client specs are finished.
 
 The whole thing, with the `cake` task window dressing is in the [Surf repository](https://github.com/borderstylo/surf/blob/master/Cakefile).
+
+When we're done, we get something that looks like this:
+
+    $ cake test
+    rephraser spec/rephraser.conf
+    Starting up rephraser on [0.0.0.0:1337]
+    node_modules/vows/bin/vows --spec spec/*.js
+
+    ♢ Surf
+
+    Processing request options ..
+    Creating request ..
+    <Surf Request>  GET http:://localhost:1337/200
+    - Headers:
+    	Content-Type: text/plain
+    	Host: localhost
+    Sending request ...
+    127.0.0.1 - - [Fri, 23 Sep 2011 04:44:51 GMT] "GET /200 HTTP/1.1" 200 109 "-" "-"
+    Received response ..
+      A minimal valid GET request
+        ✓ should have a status code of 200
+        ✓ should have a content type of 'text/plain'
+ 
+    ✓ OK » 2 honored (0.015s)
+
+    node_modules/vows/bin/vows --spec spec/*.js exited.
+    rephraser spec/rephraser.conf exited.
+
+We've got a lot of logging turned on, plus the vows output, plus the `cake` output, so it's a bit of a mess. But basically, I just run `cake test` and my server starts, my client tests run, and then everything shuts down gracefully.
