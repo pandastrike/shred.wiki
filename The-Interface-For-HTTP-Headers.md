@@ -20,12 +20,12 @@ The `Accept` header is a great example of this. Content negotiation is a pain to
 
 So we've decided upon the following interface.
 
-* `getHeader(name)`: takes a header name and returns the corresponding value. The header name is case-insensitive.
+`getHeader(name)`: takes a header name and returns the corresponding value. The header name is case-insensitive.
 
     // this returns true
     request.getHeader('content-type') == request.getHeader('Content-Type')
 
-* `getHeaders([names]): takes an optional array of names and returns an frozen object whose keys are the values of the corresponding headers. If `names` is not provided, a frozen object representing all the headers is returned. Header names are case-insensitive. Header names will be returned as girdle-case  (`Content-Type` versus, say `content-type`), which is also how they are sent in requests.
+`getHeaders([names])`: takes an optional array of names and returns an frozen object whose keys are the values of the corresponding headers. If `names` is not provided, a frozen object representing all the headers is returned. Header names are case-insensitive. Header names will be returned as girdle-case  (`Content-Type` versus, say `content-type`), which is also how they are sent in requests.
 
     // would return something like:
     // 
@@ -38,12 +38,12 @@ So we've decided upon the following interface.
     
     response.getHeaders()
 
-* `setHeader(name,value)`: given a header name, sets the corresponding value. Header names are case-insensitive. Values will be converted to objects where applicable.
+`setHeader(name,value)`: given a header name, sets the corresponding value. Header names are case-insensitive. Values will be converted to objects where applicable.
 
     setHeader('cOnTeNt-TyPe','text/html')
     getHeader('content-type') // returns 'text/html'
 
-* `setHeaders(object)`: given an object, uses the keys and values of the object to set the corresponding headers using `setHeader`.
+`setHeaders(object)`: given an object, uses the keys and values of the object to set the corresponding headers using `setHeader`.
 
     setHeaders({
       'content-type': 'application/json; charset=utf-8',
