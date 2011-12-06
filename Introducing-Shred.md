@@ -1,9 +1,10 @@
-
 # Introduction
 
 Shred is an HTTP client library intended to simplify the use of Node's
 built-in HTTP library. In particular, we wanted to make it easier to interact
 with HTTP-based APIs.
+
+All the examples that follow can be found in the [examples directory](https://github.com/spire-io/shred/blob/master/examples/examples.js).
 
 # A Simple Example
 
