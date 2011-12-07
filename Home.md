@@ -8,8 +8,7 @@ All the examples that follow can be found in the [examples directory](https://gi
 
 # A Simple Example
 
-Let's start simple. We're going to use the <a class="logo" href="/">spire<span
-class="grey">.</span><span class="blue">io</span></a> API as our example.
+Let's start simple. We're going to use the <a href="http://www.spire.io">spire.io</a> API as our example.
 Let's begin by getting the documentation for the API as HTML.
 
 First, we need to instantiate a Shred instance. We can re-use this instance
@@ -28,8 +27,7 @@ For these examples, however, a simple Shred instance will work fine.
 
 So now let's get that documentation:
 
-We have to let the <a class="logo" href="/">spire<span
-class="grey">.</span><span class="blue">io</span></a> API know that we want
+We have to let the <a href="http://www.spire.io">spire.io</a> API know that we want
 the docs as HTML.
 
 		surf.get({
