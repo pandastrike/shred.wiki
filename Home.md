@@ -20,7 +20,7 @@ manage connections on a per-instance basis.
 For these examples, however, a simple Shred instance will work fine.
 
 ```js
-var Shred = require("shred");
+var Shred = require("./shred");
 var surf = new Shred;
 
 // We're going to check our responses with `assert`.
