@@ -1,1 +1,1 @@
-* [Design proposal: response context][Response Content]
+* [[Design proposal: response context]]
