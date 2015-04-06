@@ -17,8 +17,7 @@ To avoid unnecessary overhead, these properties would defined as getters to avoi
 This still seems pretty awkward. We'd have to do something like this to get the parsed body.
 
 ```coffee
-{parsed, response} = (yield resource.get()).parsed.body
-a_resource = yield parsed.body
+data = yield ((yield resource.get()).parsed.body)
 ```
 
 ---
