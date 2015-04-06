@@ -31,7 +31,7 @@ In truth, most of the time we either want the decoded stream, the decoded body, 
 
 These four attributes account for four of the six possible `(t, u)` pairs. The remaining two, the raw body and the parsed stream can be handled by virtue of the parser registered for a given `content-type`.
 
-For example, supposed we have a streaming JSON parser. We can register that for `application/json` (or `*/json`) and have it return the parse stream instead of a JavaScript object. The developer still has complete control, but these cases are rare enough that we don't optimize for them.
+For example, supposed we have a streaming JSON parser. We can register that for `application/json` and have it return the parse stream instead of a JavaScript object. The developer still has complete control, but these cases are rare enough that we don't optimize for them.
 
 Streaming a video now looks something like this.
 
